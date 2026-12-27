@@ -24,3 +24,23 @@ state_dict = torch.load("vgg16_method2.pth") # 只能加载到参数，没有网
 
 model2 = vgg16.load_state_dict(state_dict) # 以vgg16结构装载参数
 print(model2)
+
+
+## 自定义模型保存
+print("===============================")
+from torch import nn
+class ModelDemo(nn.Module):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.conv1 = nn.Conv2d(3, 64, kernel_size=3)
+
+    def forward(self, x):
+        x = self.conv1(x)
+        return x
+
+demo = ModelDemo()
+x = torch.randn(1, 3, 32, 32)
+print(demo.forward(x))
+print("=#########################")
+print(demo)
+torch.save(demo.state_dict(), "demoModel.pth")
